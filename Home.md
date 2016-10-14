@@ -1,14 +1,20 @@
 Welcome to the big_data_test wiki!
 
-Goal: Produce histogram of bytes in an HDFS-distributed file.
+**big_data_test** contains one or more prototype tests for processing big data on a Hadoop cluster.
 
-Setup: Pseudo-Distributed Operation, https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html
 
-Clone:
+
+# Download
+Clone from GitHub:
 
     git clone https://github.com/NPS-DEEP/big_data_test.git
 
-Future:
+# Setup
+* For Pseudo-Distributed Operation see https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html.
 
-* Port MapReduce to Spark
-* Allow selection of multiple files
+# Prototypes
+## Byte Count
+The `bytecount/` directory contains code for producing a histogram of bytes for files under a directory.  It may be ported to use Spark instead of MapReduce.
+
+
+
