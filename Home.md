@@ -16,5 +16,7 @@ Clone from GitHub:
 ## Byte Count
 The `bytecount/` directory contains code for producing a histogram of bytes for files under a directory.  It may be ported to use Spark instead of MapReduce.
 
+## Spark Byte Count
+The `spark_bytecount/` directory contains the Spark port of Byte Count.
 
 
