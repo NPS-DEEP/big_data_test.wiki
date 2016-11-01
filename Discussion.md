@@ -7,7 +7,8 @@ Please refer to files `SparkByteCount2.java` and `build.gradle`.
 * Define the first stage RDD, `rdd` to consist of keys of type `Long` and values of my type `ByteHistogram`.  Input will be the thousands of splits from the list of files in Hadoop.  Output will be about 2.5GiB `rdd` of this:
     * Key: `Long`.
     * Value: my `ByteHistogram` class containing the private array of histograms and the interfaces to make working with `ByteHistogram` easier.
-One `ByteHistogram` object will be created for each split.  It will be generated using `SplitFileRecordReader`, discussed below.
+
+    One `ByteHistogram` object will be created for each split.  It will be generated using `SplitFileRecordReader`, discussed below.
 * Define the second stage RDD, `rdd2` to reduce by key.
 * Call `rdd2.reduce` to get everything going, resulting in a tuple containing the final total.
 * Print the total.
@@ -28,10 +29,18 @@ Processing for `SplitFileRecordReader` follows:
     * Value is `ByteHistogram` calculated as follows:
         * Hadoop FileSystem open the path available in the Split metadata.
         * Seek to the start of the split.
-        * Iterate reading the split in smallish buffers and calculate the split's `ByteHistogram`.  Use smallish buffers because reading the whole split at once will blow up the heap.
+        * Iterate reading the split in smallish buffers and calculate the split's `ByteHistogram`.  We use smallish buffers because reading the whole split at once will blow up the heap.
 
+## Configuration
+Configurations are applied under `main` as follows:
+* `sparkConfiguration.set("log4j.logger.org.apache.spark.scheduler.DAGScheduler", "TRACE");` allows runtime to see completion status for every RDD element, in particular, every split processed.
+* `sparkConfiguration.set("fs.hdfs.impl.disable.cache", "true");` https://hadoop.apache.org/docs/r1.0.4/core-default.html, already true?.
+* `sparkConfiguration.set("spark.executor.extrajavaoptions", "-XX:+UseConcMarkSweepGC");` Sets this less efficient garbage collector.  Prevents longer delays which can cause disruptive timeouts.
+* `sparkConfiguration.set("spark.dynamicAllocation.maxExecutors", "10000");` Limit the number of executors to create.  Unless controlled, Spark iteratively allocates new executors for each split, doubling the number of executors since more splits are available, until it crashes with a stack overflow.
+* `sparkConfiguration.set("spark.default.parallelism", "64");` Distribute `rdd` across 64 nodes.  The `rdd` grows to about 2.5G.  Distributing the RDD across multiple nodes causes two things:
+    * No one node is burdened by a 2.5G RDD.
+    * No one node is burdened by receiving every RDD entry.
 
-  My `SplitFileRecordReader`
+    Note that Spark creates overhead for each node we map to.
+* `sparkConfiguration.set("spark.driver.maxResultSize", "8g"); // default 1g, may use 2.5g`  Spark must complete building the whole 2.5G RDD before it moves to the next stage which will reduce `rdd`.
 
-
-## SplitFileRecordReader
