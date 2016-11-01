@@ -19,4 +19,8 @@ The `bytecount/` directory contains code for producing a histogram of bytes for 
 ## Spark Byte Count
 The `spark_bytecount/` directory contains the Spark port of Byte Count.
 
+## Spark Byte Count 2
+The `spark_bytecount2/` directory contains the second generation of Spark Byte Count.
 
+# Discussion
+Please see [[Discussion]].
