@@ -4,13 +4,12 @@ Please refer to files `SparkByteCount2.java` and `build.gradle`.
 
 ## Workflow in `main`
 * Get the list of files in Hadoop to process and put it into the Hadoop job configuration.
-* Define the first stage RDD, `rdd`, to consist of keys of type `Long` and values of my type `ByteHistogram`.  Input will be the thousands of splits from the list of files in the Hadoop filesystem.  Output will be about 2.5GiB `rdd` of this:
+* Define RDD `rdd` to consist of keys of type `Long` and values of my type `ByteHistogram`.  Input will be the thousands of splits from the list of files in the Hadoop filesystem.  Output will be about 2.5G `rdd` of this:
     * Key: `Long`.
     * Value: my `ByteHistogram` class containing the private array of histograms and the interfaces for working with `ByteHistogram`.
 
     One `ByteHistogram` object will be created for each split.  It will be generated using `SplitFileRecordReader`, discussed below.
-* Define the second stage RDD, `rdd2` to reduce by key. (`rdd2` can be factored out; we can get the result from rdd).
-* Call `rdd2.reduce` to get everything going, resulting in a tuple containing the final total.
+* Call `rdd.reduce` to get everything going, resulting in a tuple containing the final total.
 * Print the total.
 * Save the total to a local file.
 
