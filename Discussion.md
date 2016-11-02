@@ -3,7 +3,7 @@
 Please refer to files `SparkByteCount2.java` and `build.gradle`.
 
 ## Workflow in `main`
-* Get the list of files in Hadoop to process, and put it into the Hadoop job configuration.
+* Get the list of files in Hadoop to process and put it into the Hadoop job configuration.
 * Define the first stage RDD, `rdd` to consist of keys of type `Long` and values of my type `ByteHistogram`.  Input will be the thousands of splits from the list of files in Hadoop.  Output will be about 2.5GiB `rdd` of this:
     * Key: `Long`.
     * Value: my `ByteHistogram` class containing the private array of histograms and the interfaces to make working with `ByteHistogram` easier.
@@ -43,4 +43,14 @@ Configurations are applied under `main` as follows:
 
     Note that Spark creates overhead for each node we map to.
 * `sparkConfiguration.set("spark.driver.maxResultSize", "8g"); // default 1g, may use 2.5g`  Spark must complete building the whole 2.5G RDD before it moves to the next stage which will reduce `rdd`.
+
+## Building and Running Spark Byte Count 2
+Type `gradle run3` to build and run the `run3` task.  This spawns a `spark-submit` job with the following configuration:
+* `"--master", "yarn"` engages Hadoop YARN.`
+* `"--driver-memory", "7g"` gives the driver executor enough memory.
+* `"--files", "/home/bdallen/log4j.properties"` supplies the logger property file (does it work?).
+* `.jar` is the JAR file all executors will receive.
+* The last parameter is for `main`.  It provides the directory containing the files to process.
+
+Gradle is a build automation system somewhat equivalent to GNU `make`.  Unless already performed, `gradle run3` will download resources and will compile code.
 
