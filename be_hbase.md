@@ -1,0 +1,19 @@
+*be_hbase* provides an email scanner.
+
+# Setup:
+
+* set SPARK_CLASSPATH = \`hbase classpath\` to find hbase-spark classes.
+* Remove HADOOP_HOME and all its derivatives.
+* Create the relevant table and family name referenced by the demo:
+
+        hbase shell
+        create 'rdc_feature_table', 'f'
+
+* Run on cluster:
+
+        gradle run3
+
+* Validate output:
+
+        hbase shell
+        scan 'rdc_feature_table'
