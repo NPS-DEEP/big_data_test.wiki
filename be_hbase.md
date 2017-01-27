@@ -13,7 +13,12 @@
 
         gradle run3
 
-* Validate output:
+* View output:
 
         hbase shell
         scan 'rdc_feature_table'
+
+* Get table statistics, in particular, look for number of rows:
+
+        hbase org.apache.hadoop.hbase.mapreduce.RowCounter rdc_feature_table
+
