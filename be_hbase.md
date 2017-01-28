@@ -22,3 +22,8 @@
 
         hbase org.apache.hadoop.hbase.mapreduce.RowCounter rdc_feature_table
 
+* List available tables
+
+        hbase shell
+        list
+
