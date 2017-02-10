@@ -27,3 +27,8 @@
         hbase shell
         list
 
+* Delete a table
+
+        hbase shell
+        disable 'test'
+        drop 'test'
