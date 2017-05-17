@@ -12,7 +12,13 @@ Clone from GitHub:
 # Setup
 * For Pseudo-Distributed Operation see https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html.
 
-# Prototypes
+# be_scan Prototype
+
+## be_scan_spark
+The `be_scan_spark` directory contains a Spark environment that runs scans using **be_scan**, see https://github.com/NPS-DEEP/be_scan/wiki.
+
+# Old Prototypes
+
 ## Byte Count
 The `bytecount/` directory contains code for producing a histogram of bytes for files under a directory.  It may be ported to use Spark instead of MapReduce.
 
@@ -20,7 +26,4 @@ The `bytecount/` directory contains code for producing a histogram of bytes for 
 The `spark_bytecount/` directory contains the Spark port of Byte Count.
 
 ## Spark Byte Count 2
-The `spark_bytecount2/` directory contains the second generation of Spark Byte Count.
-
-# Discussion
-Please see [[Discussion]].
+The `spark_bytecount2/` directory contains the second generation of Spark Byte Count, please see [[spark_byte_count2_Discussion]].
