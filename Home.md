@@ -12,7 +12,7 @@ Clone from GitHub:
 # Setup
 * For Pseudo-Distributed Operation see https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/SingleCluster.html.
 
-# be_scan Prototype
+# be_scan Spark Prototype
 
 ## be_scan_spark
 The `be_scan_spark` directory contains a Spark environment that runs scans using **be_scan**, see https://github.com/NPS-DEEP/be_scan/wiki.
