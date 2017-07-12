@@ -1,4 +1,15 @@
-# Image to Avro
+# Avro Compression
+Avro compression happens in the Avro `DataFileWriter`, below the Avro record layer.  Here is the workflow for writing to Avro:
+
+1. Create a `DataFileWriter` instance.
+1. Configure it with your desired Codec.
+1. Configure it with your Sync interval.
+1. Loop: Create and append records to it.
+1. Close it.
+
+Note that compression and Sync markers are controlled by the writer.  They are not applied directly to structures within the records.
+
+# Copy Image to Avro
 
 Many approaches are available but are not efficient.  To be efficient:
 
