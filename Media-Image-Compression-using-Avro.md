@@ -9,12 +9,27 @@ Avro compression happens in the Avro `DataFileWriter`, below the Avro record lay
 
 Note that compression and Sync markers are controlled by the writer.  They are not applied directly to structures within the records.
 
-Here are size comparisons for two files:
+### Example Compression
+The following shows uncompressed and compressed file sizes for two files:
 
-File | Raw size | Avro size (Snappy, default) | Avro size (BZip2, default)
---- | --- | --- | ---
-AE10-001.E01_1470068190 | 40,020,664,320 | 40,037,072,188 | ?
-AE10–1001.E01_1470087352 | 160,041,885,696 | 89,106,626,856 | ?
+File | Raw size | Avro size (Snappy)
+--- | --- | ---
+AE10-001.E01_1470068190 | 40,020,664,320 | 40,037,072,188
+AE10–1001.E01_1470087352 | 160,041,885,696 | 89,106,626,856
+
+### Example Performance
+The following shows size and timing using test file AE1001-1004.E01_1470083869:
+
+Raw size | Size, Snappy, 64KiB | Size, Snappy, 128MiB | Time to read raw | Time to read 64KiB | Time to read 128MiB
+--- | --- | --- | --- | --- | ---
+3,227,148,288 | 1,324,579,467 | 1,322,952,599 | 25s | 30s | 57s
+
+### Conclusion
+Based on performance of test file AE1001-1004.E01_1470083869:
+
+* Compression slightly reduced performance because of overhead from using Avro.
+* Compression did not yield orders of magnitude smaller data.
+* Badly managed Sync points (128MiB data) resulted in notably reduced performance.
 
 # Copy Image to Avro
 
