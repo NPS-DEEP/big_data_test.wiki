@@ -20,6 +20,23 @@ But we will not use a DB, we will create one Avro container file per media image
 1. Using multiple executors, read HDFS blocks on data-local nodes, convert data into compressed Avro records, put the records into an RDD, then channel the RDD to the HDFS Client for storage.
 1. Using one executor, iteratively read HDFS blocks and for each block, iteratively create and store data blocks into an Avro container file in HDFS.
 
-I chose (2) because it is easier to keep executors busy, is easier to store Avro metadata such as the media file hash, and requires less network flow transactions.
+We implement (2) because it is easier to keep executors busy, is easier to store Avro metadata such as the media file hash, and requires less network flow transactions.
 
-The Spark Image to Avro code is under the `image_to_avro` directory.
+The code for this Spark Image to Avro implementation is under the `image_to_avro` directory.
+
+# Scan Avro-encoded Media Image
+We run `be_scan` on media images encoded in Avro container files using multiple executors, one per Split.  Recall that splits map to HDFS blocks that are data-local on executors.  Here is the flow for processing a given split on an executor.
+
+1. Open the Avro container file that is to be scanned.
+1. Seek to the start of the split that is to be scanned.
+1. Seek to the Sync marker in order to position the reader at the start of a record.
+1. Loop: Read and scan records until we reach the first Sync marker that is outside this split.
+
+Notes:
+
+* The records do not align exactly on HDFS blocks.
+* We read into the next split until we find its first Sync marker.
+* We accept a small amount of non-data-local reading into the next split.
+* We minimize non-data-loal reading by shortening the data size and by shortening the distance between Sync markers.
+
+The code for this be_scan implementation is under the `be_scan_spark_avro2` directory.
