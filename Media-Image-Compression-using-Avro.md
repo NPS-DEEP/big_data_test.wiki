@@ -9,6 +9,13 @@ Avro compression happens in the Avro `DataFileWriter`, below the Avro record lay
 
 Note that compression and Sync markers are controlled by the writer.  They are not applied directly to structures within the records.
 
+Here are size comparisons for two files:
+
+File | Raw size | Avro size (Snappy, default) | Avro size (BZip2, default)
+--- | --- | --- | ---
+AE10-001.E01_1470068190 | 40,020,664,320 | 40,037,072,188 | ?
+AE10–1001.E01_1470087352 | 160,041,885,696 | 89,106,626,856 | ?
+
 # Copy Image to Avro
 
 Many approaches are available but are not efficient.  To be efficient:
