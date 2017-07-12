@@ -27,9 +27,9 @@ Raw size | Size, Snappy, 64KiB data pieces | Size, Snappy, 128MiB data pieces | 
 ### Conclusion
 Based on performance of test file AE1001-1004.E01_1470083869:
 
-* Compression slightly reduced performance because of overhead from using Avro.
-* Compression did not yield orders of magnitude smaller data.
-* Badly managed Sync points (128MiB data) resulted in notably reduced performance.
+* Compression does not yield orders of magnitude smaller data.
+* Compression slightly reduces performance because of overhead from using Avro.
+* Badly managed Sync points (128MiB data pieces) result in notably slower performance.
 
 # Copy Image to Avro
 
