@@ -20,7 +20,7 @@ AE10–1001.E01_1470087352 | 160,041,885,696 | 89,106,626,856
 ### Example Performance
 The following shows size and timing using test file AE1001-1004.E01_1470083869:
 
-Raw size | Size, Snappy, 64KiB | Size, Snappy, 128MiB | Time to read raw | Time to read 64KiB | Time to read 128MiB
+Raw size | Size, Snappy, 64KiB data pieces | Size, Snappy, 128MiB data pieces | Time to read, raw | Time to read, 64KiB data pieces | Time to read, 128MiB data pieces
 --- | --- | --- | --- | --- | ---
 3,227,148,288 | 1,324,579,467 | 1,322,952,599 | 25s | 30s | 57s
 
